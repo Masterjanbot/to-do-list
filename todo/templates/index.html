@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-4">To-Do List</h1>
+{% if error %}
+<div class="text-red-600 mb-2">{{ error }}</div>
+{% endif %}
+
+<form method="POST" class="flex gap-2 mb-4 bg-amber-300 p-1">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Enter new job..." class="border p-2 w-full">
+    <button class="bg-blue-500 text-white px-4">Add</button>
+</form>
+
+{% for task in tasks %}
+<div class="bg-white p-3 mb-2 flex justify-between">
+
+    <span class="{% if task.completed %}line-through{% endif %}">
+        {{ task.title }}
+    </span>
+
+    <div class="flex gap-2">
+        <a href="/edit/{{ task.id }}" class="text-blue-500">Edit</a>
+        <a href="/complete/{{ task.id }}" class="text-green-500">Complete</a>
+        <a href="/delete/{{ task.id }}" class="text-red-500">Delete</a>
+       {% comment %} <a href="{% url 'complete_task' task.id %}" class="text-blue-500">complete</a> {% endcomment %}
+    </div>
+</div>
+
+{% endfor %}
+{% endblock %}
